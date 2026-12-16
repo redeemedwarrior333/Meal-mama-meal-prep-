@@ -1,1 +1,16 @@
-aW1wb3J0IHR5cGUgeyBDYXBhY2l0b3JDb25maWcgfSBmcm9tICdAY2FwYWNpdG9yL2NsaSc7CgovLyBDYXBhY2l0b3Igd3JhcHMgdGhlIGJ1aWx0IHdlYiBhcHAgKGRpc3QvKSBpbiBhIG5hdGl2ZSBBbmRyb2lkIFdlYlZpZXcuCi8vIGhvc3RuYW1lIGlzIHNldCB0byB0aGUgRmlyZWJhc2UgYXV0aCBkb21haW4gc28gdGhlIGFwcCdzIG9yaWdpbiBpcyBhbgovLyBhdXRob3JpemVkIGRvbWFpbiBhbmQgRmlyZWJhc2Ugc2lnbi1pbiB3b3JrcyBpbnNpZGUgdGhlIEFQSy4KY29uc3QgY29uZmlnOiBDYXBhY2l0b3JDb25maWcgPSB7CiAgYXBwSWQ6ICdjb20ucmVkZWVtZWR3YXJyaW9yLm1lYWxtYW1hJywKICBhcHBOYW1lOiAnTWVhbCBNYW1hIE1lYWwgUHJlcCcsCiAgd2ViRGlyOiAnZGlzdCcsCiAgc2VydmVyOiB7CiAgICBhbmRyb2lkU2NoZW1lOiAnaHR0cHMnLAogICAgaG9zdG5hbWU6ICdnZW4tbGFuZy1jbGllbnQtMDEwMTIzNjcwNi5maXJlYmFzZWFwcC5jb20nLAogIH0sCn07CgpleHBvcnQgZGVmYXVsdCBjb25maWc7Cg==
+import type { CapacitorConfig } from '@capacitor/cli';
+
+// Capacitor wraps the built web app (dist/) in a native Android WebView.
+// hostname is set to the Firebase auth domain so the app's origin is an
+// authorized domain and Firebase sign-in works inside the APK.
+const config: CapacitorConfig = {
+  appId: 'com.redeemedwarrior.mealmama',
+  appName: 'Meal Mama Meal Prep',
+  webDir: 'dist',
+  server: {
+    androidScheme: 'https',
+    hostname: 'gen-lang-client-0101236706.firebaseapp.com',
+  },
+};
+
+export default config;
