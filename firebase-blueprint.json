@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile storing household preferences, dietary restrictions, subscription tier, favorites, and EBT budget.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["member", "owner"] },
+        "subscriptionTier": { "type": "string", "enum": ["free", "premium"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "annual"] },
+        "familySize": { "type": "number" },
+        "dietaryRestrictions": { "type": "array" },
+        "ebtMonthlyBudget": { "type": "number" },
+        "favoriteRecipeIds": { "type": "array" },
+        "clippedCouponIds": { "type": "array" },
+        "preferredStoreId": { "type": "string", "maxLength": 40 },
+        "remindersEnabled": { "type": "boolean" },
+        "prepReminderDay": { "type": "string", "maxLength": 20 },
+        "prepReminderTime": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "subscriptionTier", "familySize", "createdAt", "updatedAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A meal-prep recipe with scalable ingredients, EBT SNAP eligibility per ingredient, cost estimates, and dietary tags.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isPublic": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "prepMinutes": { "type": "number" },
+        "cookMinutes": { "type": "number" },
+        "baseServings": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "dietaryTags": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "caloriesPerServing": { "type": "number" },
+        "proteinGrams": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "isPublic", "title", "mealType", "baseServings", "ingredients", "createdAt", "updatedAt"]
+    },
+    "MealPlanWeek": {
+      "title": "MealPlanWeek",
+      "description": "A user's 7-day meal calendar plan for a specific week.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekStart": { "type": "string", "maxLength": 20 },
+        "slots": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "weekStart", "slots", "updatedAt"]
+    },
+    "GroceryListState": {
+      "title": "GroceryListState",
+      "description": "Checked-off grocery items, custom pantry additions, and selected store comparison state for a user's week.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "checkedKeys": { "type": "array" },
+        "customItems": { "type": "array" },
+        "selectedStoreId": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "checkedKeys", "customItems", "updatedAt"]
+    },
+    "CustomDeal": {
+      "title": "CustomDeal",
+      "description": "User-saved local store coupon or weekly ad special.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "itemKeyword": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "discountText": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "savingsAmount": { "type": "number" },
+        "ebtEligible": { "type": "boolean" },
+        "doubleUpEligible": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "storeId", "title", "itemKeyword", "savingsAmount", "ebtEligible", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Product telemetry event logged for owner dashboard analytics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "enum": ["plan_updated", "recipe_created", "pdf_exported", "ics_synced", "tier_upgraded", "coupon_clipped"] },
+        "tier": { "type": "string", "enum": ["free", "premium"] },
+        "ebtSavingsUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "eventType", "tier", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles, household settings, dietary restrictions, subscription status, and saved favorites."
+    },
+    "/users/{userId}/mealPlans/{weekId}": {
+      "schema": { "$ref": "#/entities/MealPlanWeek" },
+      "description": "Weekly 7-day meal prep schedules belonging to a user."
+    },
+    "/users/{userId}/groceryStates/{weekId}": {
+      "schema": { "$ref": "#/entities/GroceryListState" },
+      "description": "Categorized grocery checklist check-offs and custom items per week."
+    },
+    "/users/{userId}/customDeals/{dealId}": {
+      "schema": { "$ref": "#/entities/CustomDeal" },
+      "description": "Custom store coupons and weekly deals created by the user."
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "Custom user recipes and public community recipes."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Owner-readable analytics events for user activity, subscriptions, and EBT savings."
+    },
+    "/admins/{adminId}": {
+      "schema": { "type": "object", "title": "AdminMarker", "description": "Admin role marker document.", "properties": { "uid": { "type": "string" } } },
+      "description": "Trusted admin/owner allowlist."
+    }
+  }
+}

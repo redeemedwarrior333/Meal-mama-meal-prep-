@@ -1,0 +1,285 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'godsredeemedwarrior@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'subscriptionTier', 'familySize', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoUrl', 'role', 'subscriptionTier', 'billingCycle',
+          'familySize', 'dietaryRestrictions', 'ebtMonthlyBudget', 'favoriteRecipeIds',
+          'clippedCouponIds', 'preferredStoreId', 'remindersEnabled', 'prepReminderDay',
+          'prepReminderTime', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.role in ['member', 'owner']
+        && data.subscriptionTier in ['free', 'premium']
+        && (!('billingCycle' in data) || data.billingCycle in ['monthly', 'annual'])
+        && data.familySize is number && data.familySize >= 1 && data.familySize <= 20
+        && (!('dietaryRestrictions' in data) || (data.dietaryRestrictions is list && data.dietaryRestrictions.size() <= 12 && (data.dietaryRestrictions.size() == 0 || data.dietaryRestrictions[0] is string)))
+        && (!('ebtMonthlyBudget' in data) || (data.ebtMonthlyBudget is number && data.ebtMonthlyBudget >= 0 && data.ebtMonthlyBudget <= 10000))
+        && (!('favoriteRecipeIds' in data) || (data.favoriteRecipeIds is list && data.favoriteRecipeIds.size() <= 100 && (data.favoriteRecipeIds.size() == 0 || data.favoriteRecipeIds[0] is string)))
+        && (!('clippedCouponIds' in data) || (data.clippedCouponIds is list && data.clippedCouponIds.size() <= 100 && (data.clippedCouponIds.size() == 0 || data.clippedCouponIds[0] is string)))
+        && (!('preferredStoreId' in data) || (data.preferredStoreId is string && data.preferredStoreId.size() <= 40))
+        && (!('remindersEnabled' in data) || data.remindersEnabled is bool)
+        && (!('prepReminderDay' in data) || (data.prepReminderDay is string && data.prepReminderDay.size() <= 20))
+        && (!('prepReminderTime' in data) || (data.prepReminderTime is string && data.prepReminderTime.size() <= 10))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRecipe(data) {
+      return data.keys().hasAll(['id', 'ownerId', 'isPublic', 'title', 'mealType', 'baseServings', 'ingredients', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'isPublic', 'title', 'description', 'mealType', 'prepMinutes',
+          'cookMinutes', 'baseServings', 'imageUrl', 'dietaryTags', 'ingredients', 'steps',
+          'caloriesPerServing', 'proteinGrams', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.isPublic is bool
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && (!('description' in data) || (data.description is string && data.description.size() <= 600))
+        && data.mealType in ['breakfast', 'lunch', 'dinner', 'snack']
+        && (!('prepMinutes' in data) || (data.prepMinutes is number && data.prepMinutes >= 0 && data.prepMinutes <= 1440))
+        && (!('cookMinutes' in data) || (data.cookMinutes is number && data.cookMinutes >= 0 && data.cookMinutes <= 1440))
+        && data.baseServings is number && data.baseServings >= 1 && data.baseServings <= 50
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 500))
+        && (!('dietaryTags' in data) || (data.dietaryTags is list && data.dietaryTags.size() <= 12 && (data.dietaryTags.size() == 0 || data.dietaryTags[0] is string)))
+        && data.ingredients is list && data.ingredients.size() >= 1 && data.ingredients.size() <= 40 && data.ingredients[0] is map
+        && (!('steps' in data) || (data.steps is list && data.steps.size() <= 25 && (data.steps.size() == 0 || data.steps[0] is string)))
+        && (!('caloriesPerServing' in data) || (data.caloriesPerServing is number && data.caloriesPerServing >= 0 && data.caloriesPerServing <= 5000))
+        && (!('proteinGrams' in data) || (data.proteinGrams is number && data.proteinGrams >= 0 && data.proteinGrams <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMealPlan(data) {
+      return data.keys().hasAll(['id', 'userId', 'weekStart', 'slots', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'weekStart', 'slots', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.weekStart is string && data.weekStart.size() >= 4 && data.weekStart.size() <= 20
+        && data.slots is list && data.slots.size() <= 60 && (data.slots.size() == 0 || data.slots[0] is map)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroceryState(data) {
+      return data.keys().hasAll(['id', 'userId', 'checkedKeys', 'customItems', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'checkedKeys', 'customItems', 'selectedStoreId', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.checkedKeys is list && data.checkedKeys.size() <= 200 && (data.checkedKeys.size() == 0 || data.checkedKeys[0] is string)
+        && data.customItems is list && data.customItems.size() <= 80 && (data.customItems.size() == 0 || data.customItems[0] is map)
+        && (!('selectedStoreId' in data) || (data.selectedStoreId is string && data.selectedStoreId.size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomDeal(data) {
+      return data.keys().hasAll(['id', 'userId', 'storeId', 'title', 'itemKeyword', 'savingsAmount', 'ebtEligible', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'storeId', 'title', 'itemKeyword', 'discountText', 'savingsAmount', 'ebtEligible', 'doubleUpEligible', 'expiresAt', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.storeId is string && data.storeId.size() >= 1 && data.storeId.size() <= 40
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.itemKeyword is string && data.itemKeyword.size() >= 1 && data.itemKeyword.size() <= 60
+        && (!('discountText' in data) || (data.discountText is string && data.discountText.size() <= 60))
+        && data.savingsAmount is number && data.savingsAmount >= 0 && data.savingsAmount <= 500
+        && data.ebtEligible is bool
+        && (!('doubleUpEligible' in data) || data.doubleUpEligible is bool)
+        && (!('expiresAt' in data) || (data.expiresAt is string && data.expiresAt.size() <= 20))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['id', 'userId', 'eventType', 'tier', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'eventType', 'tier', 'ebtSavingsUsd', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.eventType in ['plan_updated', 'recipe_created', 'pdf_exported', 'ics_synced', 'tier_upgraded', 'coupon_clipped']
+        && data.tier in ['free', 'premium']
+        && (!('ebtSavingsUsd' in data) || (data.ebtSavingsUsd is number && data.ebtSavingsUsd >= 0 && data.ebtSavingsUsd <= 10000))
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && (incoming().role == 'member' || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'photoUrl', 'subscriptionTier', 'billingCycle', 'familySize',
+            'dietaryRestrictions', 'ebtMonthlyBudget', 'favoriteRecipeIds', 'clippedCouponIds',
+            'preferredStoreId', 'remindersEnabled', 'prepReminderDay', 'prepReminderTime', 'updatedAt'
+          ])) ||
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'subscriptionTier', 'billingCycle', 'role', 'updatedAt'
+          ]))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Subcollection: Weekly Meal Plans
+      match /mealPlans/{weekId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(weekId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isOwner(userId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(weekId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidMealPlan(incoming())
+          && incoming().id == weekId
+          && incoming().userId == userId
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(weekId)
+          && (isOwner(userId) || isAdmin())
+          && isValidMealPlan(incoming())
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['weekStart', 'slots', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(weekId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Subcollection: Grocery List States
+      match /groceryStates/{weekId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(weekId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isOwner(userId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(weekId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidGroceryState(incoming())
+          && incoming().id == weekId
+          && incoming().userId == userId
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(weekId)
+          && (isOwner(userId) || isAdmin())
+          && isValidGroceryState(incoming())
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['checkedKeys', 'customItems', 'selectedStoreId', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(weekId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Subcollection: Custom User Store Deals
+      match /customDeals/{dealId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(dealId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isOwner(userId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(dealId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidCustomDeal(incoming())
+          && incoming().id == dealId
+          && incoming().userId == userId
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(userId) && isValidId(dealId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Custom & Public Recipes
+    match /recipes/{recipeId} {
+      allow get: if isSignedIn() && isValidId(recipeId) && (existing().isPublic == true || existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.isPublic == true || resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(recipeId)
+        && isValidRecipe(incoming())
+        && incoming().id == recipeId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(recipeId)
+        && isValidRecipe(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'isPublic', 'title', 'description', 'mealType', 'prepMinutes', 'cookMinutes',
+          'baseServings', 'imageUrl', 'dietaryTags', 'ingredients', 'steps',
+          'caloriesPerServing', 'proteinGrams', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(recipeId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Owner Analytics Events
+    match /analyticsEvents/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(eventId)
+        && isValidAnalyticsEvent(incoming())
+        && incoming().id == eventId
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

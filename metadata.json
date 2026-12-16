@@ -1,0 +1,6 @@
+{
+  "name": "Larder & Ledger",
+  "description": "Weekly meal-prep planner, dynamic recipe scaler, categorized grocery checklist, store coupon deals, and EBT SNAP savings tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
