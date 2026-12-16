@@ -1,1 +1,114 @@
-bmFtZTogQnVpbGQgQVBLCgpvbjoKICBwdXNoOgogICAgYnJhbmNoZXM6IFttYWluXQogICAgcGF0aHM6CiAgICAgIC0gJy5naXRodWIvd29ya2Zsb3dzL2J1aWxkLWFway55bWwnCiAgICAgIC0gJ2NhcGFjaXRvci5jb25maWcudHMnCiAgICAgIC0gJ3NyYy8qKicKICAgICAgLSAncHVibGljLyoqJwogICAgICAtICdpbmRleC5odG1sJwogICAgICAtICdwYWNrYWdlLmpzb24nCiAgd29ya2Zsb3dfZGlzcGF0Y2g6CgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKICBpc3N1ZXM6IHdyaXRlCgplbnY6CiAgR0lUSFVCX1RPS0VOOiAke3sgc2VjcmV0cy5HSVRIVUJfVE9LRU4gfX0KCmpvYnM6CiAgYnVpbGQ6CiAgICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICBzdGVwczoKICAgICAgLSBuYW1lOiBDaGVja291dAogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjQKCiAgICAgIC0gbmFtZTogU2V0IHVwIEJ1bgogICAgICAgIHVzZXM6IG92ZW4tc2gvc2V0dXAtYnVuQHYyCgogICAgICAtIG5hbWU6IEluc3RhbGwgZGVwZW5kZW5jaWVzCiAgICAgICAgcnVuOiBidW4gaW5zdGFsbCAyPiYxIHwgdGVlIGluc3RhbGwubG9nCiAgICAgICAgY29udGludWUtb24tZXJyb3I6IHRydWUKCiAgICAgIC0gbmFtZTogQnVpbGQgd2ViIGFwcAogICAgICAgIGlkOiB3ZWJidWlsZAogICAgICAgIHJ1bjogfAogICAgICAgICAgYnVuIHJ1biBidWlsZCAyPiYxIHwgdGVlIHdlYmJ1aWxkLmxvZwogICAgICAgICAgZXhpdCAke1BJUEVTVEFUVVNbMF19CgogICAgICAtIG5hbWU6IEFkZCBDYXBhY2l0b3IgQW5kcm9pZAogICAgICAgIGlkOiBjYXBhbmRyb2lkCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBidW4gYWRkIEBjYXBhY2l0b3IvY29yZSBAY2FwYWNpdG9yL2NsaSBAY2FwYWNpdG9yL2FuZHJvaWQgMj4mMSB8IHRlZSBjYXAubG9nCiAgICAgICAgICBidW54IGNhcCBhZGQgYW5kcm9pZCAyPiYxIHwgdGVlIC1hIGNhcC5sb2cKICAgICAgICAgIHI9JHtQSVBFU1RBVFVTWzBdfQogICAgICAgICAgYnVueCBjYXAgc3luYyBhbmRyb2lkID4+IGNhcC5sb2cgMj4mMSB8fCByPSQ/CiAgICAgICAgICBleGl0ICRyCgogICAgICAtIG5hbWU6IFNldCB1cCBKYXZhCiAgICAgICAgdXNlczogYWN0aW9ucy9zZXR1cC1qYXZhQHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIGRpc3RyaWJ1dGlvbjogdGVtdXJpbgogICAgICAgICAgamF2YS12ZXJzaW9uOiAnMjEnCgogICAgICAtIG5hbWU6IEJ1aWxkIGRlYnVnIEFQSwogICAgICAgIGlkOiBhcGsKICAgICAgICB3b3JraW5nLWRpcmVjdG9yeTogYW5kcm9pZAogICAgICAgIHJ1bjogfAogICAgICAgICAgY2htb2QgK3ggZ3JhZGxldwogICAgICAgICAgLi9ncmFkbGV3IGFzc2VtYmxlRGVidWcgLS1uby1kYWVtb24gMj4mMSB8IHRlZSAuLi9ncmFkbGUubG9nCiAgICAgICAgICBleGl0ICR7UElQRVNUQVRVU1swXX0KCiAgICAgIC0gbmFtZTogVXBsb2FkIEFQSyBhcnRpZmFjdAogICAgICAgIHVzZXM6IGFjdGlvbnMvdXBsb2FkLWFydGlmYWN0QHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIG5hbWU6IE1lYWxNYW1hLWRlYnVnLWFwawogICAgICAgICAgcGF0aDogYW5kcm9pZC9hcHAvYnVpbGQvb3V0cHV0cy9hcGsvZGVidWcvYXBwLWRlYnVnLmFwawogICAgICAgICAgaWYtbm8tZmlsZXMtZm91bmQ6IGVycm9yCgogICAgICAtIG5hbWU6IFB1Ymxpc2ggQVBLIHJlbGVhc2UKICAgICAgICBpZjogc3RlcHMuYXBrLm91dGNvbWUgPT0gJ3N1Y2Nlc3MnCiAgICAgICAgd29ya2luZy1kaXJlY3Rvcnk6IGFuZHJvaWQKICAgICAgICBlbnY6CiAgICAgICAgICBHSF9UT0tFTjogJHt7IHNlY3JldHMuR0lUSFVCX1RPS0VOIH19CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBUQUc9InYwLjEuJHt7IGdpdGh1Yi5ydW5fbnVtYmVyIH19IgogICAgICAgICAgY3AgYXBwL2J1aWxkL291dHB1dHMvYXBrL2RlYnVnL2FwcC1kZWJ1Zy5hcGsgTWVhbE1hbWEtZGVidWcuYXBrCiAgICAgICAgICBnaCByZWxlYXNlIGNyZWF0ZSAiJFRBRyIgTWVhbE1hbWEtZGVidWcuYXBrIFwKICAgICAgICAgICAgLS10aXRsZSAiTWVhbCBNYW1hIGRlYnVnIEFQSyAkVEFHIiBcCiAgICAgICAgICAgIC0tbm90ZXMgIkRlYnVnIEFQSyBidWlsdCBmcm9tICR7eyBnaXRodWIuc2hhIH19IgoKICAgICAgLSBuYW1lOiBSZXBvcnQgZGlhZ25vc3RpY3MKICAgICAgICBpZjogYWx3YXlzKCkKICAgICAgICBlbnY6CiAgICAgICAgICBHSF9UT0tFTjogJHt7IHNlY3JldHMuR0lUSFVCX1RPS0VOIH19CiAgICAgICAgcnVuOiB8CiAgICAgICAgICB7CiAgICAgICAgICAgIGVjaG8gIiMjIE1lYWwgTWFtYSBBUEsgYnVpbGQgcmVwb3J0IgogICAgICAgICAgICBlY2hvICItIHJ1bjogJHt7IGdpdGh1Yi5ydW5faWQgfX0gKCR7eyBnaXRodWIuc2hhIH19KSIKICAgICAgICAgICAgZWNobyAiLSB3ZWJidWlsZDogJHt7IHN0ZXBzLndlYmJ1aWxkLm91dGNvbWUgfX0iCiAgICAgICAgICAgIGVjaG8gIi0gY2FwYW5kcm9pZDogJHt7IHN0ZXBzLmNhcGFuZHJvaWQub3V0Y29tZSB9fSIKICAgICAgICAgICAgZWNobyAiLSBhcGs6ICR7eyBzdGVwcy5hcGsub3V0Y29tZSB9fSIKICAgICAgICAgICAgZWNobyAnIyMjIGluc3RhbGwubG9nIHRhaWwnCiAgICAgICAgICAgIGVjaG8gJ35+ficKICAgICAgICAgICAgdGFpbCAtbiAzMCBpbnN0YWxsLmxvZyAyPi9kZXYvbnVsbCB8fCB0cnVlCiAgICAgICAgICAgIGVjaG8gJ35+ficKICAgICAgICAgICAgZWNobyAnIyMjIHdlYmJ1aWxkLmxvZyB0YWlsJwogICAgICAgICAgICBlY2hvICd+fn4nCiAgICAgICAgICAgIHRhaWwgLW4gNDAgd2ViYnVpbGQubG9nIDI+L2Rldi9udWxsIHx8IHRydWUKICAgICAgICAgICAgZWNobyAnfn5+JwogICAgICAgICAgICBlY2hvICcjIyMgY2FwLmxvZyB0YWlsJwogICAgICAgICAgICBlY2hvICd+fn4nCiAgICAgICAgICAgIHRhaWwgLW4gNjAgY2FwLmxvZyAyPi9kZXYvbnVsbCB8fCB0cnVlCiAgICAgICAgICAgIGVjaG8gJ35+ficKICAgICAgICAgICAgZWNobyAnIyMjIGdyYWRsZS5sb2cgdGFpbCcKICAgICAgICAgICAgZWNobyAnfn5+JwogICAgICAgICAgICB0YWlsIC1uIDE1MCBncmFkbGUubG9nIDI+L2Rldi9udWxsIHx8IHRydWUKICAgICAgICAgICAgZWNobyAnfn5+JwogICAgICAgICAgfSA+IHJlcG9ydC5tZAogICAgICAgICAgSVNTVUVfTlVNQkVSPSQoZ2ggaXNzdWUgbGlzdCAtLXNlYXJjaCAiQVBLIGJ1aWxkIGRpYWdub3N0aWNzIiAtLWpzb24gbnVtYmVyIC0tbGltaXQgMSAtcSAnLlswXS5udW1iZXInIHx8IHRydWUpCiAgICAgICAgICBpZiBbIC1uICIkSVNTVUVfTlVNQkVSIiBdICYmIFsgIiRJU1NVRV9OVU1CRVIiICE9ICJudWxsIiBdOyB0aGVuCiAgICAgICAgICAgIGdoIGlzc3VlIGNvbW1lbnQgIiRJU1NVRV9OVU1CRVIiIC0tYm9keS1maWxlIHJlcG9ydC5tZAogICAgICAgICAgZWxzZQogICAgICAgICAgICBnaCBpc3N1ZSBjcmVhdGUgLS10aXRsZSAiQVBLIGJ1aWxkIGRpYWdub3N0aWNzIiAtLWJvZHktZmlsZSByZXBvcnQubWQKICAgICAgICAgIGZpCg==
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-apk.yml'
+      - 'capacitor.config.ts'
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install 2>&1 | tee install.log
+        continue-on-error: true
+
+      - name: Build web app
+        id: webbuild
+        run: |
+          bun run build 2>&1 | tee webbuild.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Add Capacitor Android
+        id: capandroid
+        run: |
+          bun add @capacitor/core @capacitor/cli @capacitor/android 2>&1 | tee cap.log
+          bunx cap add android 2>&1 | tee -a cap.log
+          r=${PIPESTATUS[0]}
+          bunx cap sync android >> cap.log 2>&1 || r=$?
+          exit $r
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build debug APK
+        id: apk
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee ../gradle.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Upload APK artifact
+        uses: actions/upload-artartfact@v4
+        with:
+          name: MealMama-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish APK release
+        if: steps.apk.outcome == 'success'
+        working-directory: android
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v0.1.${{ github.run_number }}"
+          cp app/build/outputs/apk/debug/app-debug.apk MealMama-debug.apk
+          gh release create "$TAG" MealMama-debug.apk \
+            --title "Meal Mama debug APK $TAG" \
+            --notes "Debug APK built from ${{ github.sha }}"
+
+      - name: Report diagnostics
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## Meal Mama APK build report"
+            echo "- run: ${{ github.run_id }} (${{ github.sha }})"
+            echo "- webbuild: ${{ steps.webbuild.outcome }}"
+            echo "- capandroid: ${{ steps.capandroid.outcome }}"
+            echo "- apk: ${{ steps.apk.outcome }}"
+            echo '### install.log tail'
+            echo '~~~'
+            tail -n 30 install.log 2>/dev/null || true
+            echo '~~~'
+            echo '### webbuild.log tail'
+            echo '~~~'
+            tail -n 40 webbuild.log 2>/dev/null || true
+            echo '~~~'
+            echo '### cap.log tail'
+            echo '~~~'
+            tail -n 60 cap.log 2>/dev/null || true
+            echo '~~~'
+            echo '### gradle.log tail'
+            echo '~~~'
+            tail -n 150 gradle.log 2>/dev/null || true
+            echo '~~~'
+          } > report.md
+          ISSUE_NUMBER=$(gh issue list --search "APK build diagnostics" --json number --limit 1 -q '.[0].number' || true)
+          if [ -n "$ISSUE_NUMBER" ] && [ "$ISSUE_NUMBER" != "null" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file report.md
+          else
+            gh issue create --title "APK build diagnostics" --body-file report.md
+          fi
